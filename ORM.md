@@ -1,4 +1,22 @@
 ## CRUD
+### Declaring Models
+```php
+use Vanilla\Database\Model;
+class User extends Model
+{
+    public $tableName = 'users';
+}
+```
+
+### Create
+```php
+$user = new User();
+$user->name = 'google';
+$user->email = 'google#gmail.com';
+$user->save();
+//// INSERT INTO users (`name`, `email`) VALUES('google', 'google#gmail.com')
+```
+
 ### Where
 ```php
 // Get first matched record
