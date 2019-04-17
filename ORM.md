@@ -57,6 +57,8 @@ User::where("active = ?", true)->update("name", "hello");
 //// UPDATE users SET name='hello' WHERE active=true;
 
 // Update single attribute with user object
-$user->update("name", "hello");
+$user = User::where("name = ? and id = ?", "vanilla", 1)->first()
+$user->name = 'hello';
+$user->save();
 //// UPDATE users SET name='hello' WHERE id = 1;
 ```
