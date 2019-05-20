@@ -5,6 +5,14 @@
 
 `redis` > `.env` > `.env.xx`
 
+**If opening .env.local needs to be configured in php.ini**
+
+php.ini
+```
+[vanilla]
+vanilla.env = local
+```
+
 ## example
 .env
 ```
