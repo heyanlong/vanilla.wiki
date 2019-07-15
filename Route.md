@@ -10,7 +10,7 @@ $r->get("/", function($request) {
     return 'hello vanilla';
 });
 $r->get("/", 'App\\Controllers\IndexController@index');
-$r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => ['auth']]);
+$r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => 'auth']);
 ```
 
 Groups
@@ -20,15 +20,15 @@ $r->addGroup('/api/v2', function($r) {
         return 'hello vanilla';
     });
     $r->get("/", 'App\\Controllers\IndexController@index');
-    $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => ['auth']]);
+    $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => 'auth']);
 });
 
-$r->addGroup(['prefix' => '/api/v2', 'middleware' => ['auth']], function($r) {
+$r->addGroup(['prefix' => '/api/v2', 'middleware' => 'auth'], function($r) {
     $r->get("/", function($request) {
         return 'hello vanilla';
     });
     $r->get("/", 'App\\Controllers\IndexController@index');
-    $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => ['auth']]);
+    $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => 'auth']);
 })
 ```
 
@@ -37,14 +37,14 @@ Middleware
 // Defined in the current file
 $r->addGroup([
 'prefix' => '/api/v2',
-'middleware' => [function($request, $next) {
+'middleware' => function($request, $next) {
     return $next($request);
-}]], function($r) {
+}], function($r) {
     $r->get("/", function($request) {
         return 'hello vanilla';
     });
     $r->get("/", 'App\\Controllers\IndexController@index');
-    $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => ['auth']]);
+    $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => 'auth']);
 })
 
 // Defined in the config file
@@ -73,5 +73,12 @@ class JosnMiddleware {
        return json_encode($response->getBody());
     }
 }
+```
+
+OMG
+```
+middleware => 'string'
+middleware => callable
+middleware => ['string', callable]
 ```
 
