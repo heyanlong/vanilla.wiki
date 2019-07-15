@@ -1,6 +1,6 @@
 Base router
 
-```
+```php
 // project/routes/web.php
 
 /**
@@ -14,7 +14,7 @@ $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' =
 ```
 
 Groups
-```
+```php
 $r->addGroup('/api/v2', function($r) {
     $r->get("/", function($request) {
         return 'hello vanilla';
@@ -33,7 +33,7 @@ $r->addGroup(['prefix' => '/api/v2', 'middleware' => 'auth'], function($r) {
 ```
 
 Middleware
-```
+```php
 // Defined in the current file
 $r->addGroup([
 'prefix' => '/api/v2',
@@ -76,7 +76,7 @@ class JosnMiddleware {
 ```
 
 OMG
-```
+```php
 middleware => 'string'
 middleware => callable
 middleware => ['string', callable]
