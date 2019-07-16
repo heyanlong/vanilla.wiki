@@ -11,18 +11,23 @@ $r->get("/", function($request) {
 });
 $r->get("/", 'App\\Controllers\IndexController@index');
 $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => 'auth']);
+$r->get("/", [
+    'uses' => function($request) {
+        return 'hello vanilla';
+    }, 
+    'middleware' => 'auth']);
 ```
 
 Groups
 ```php
+// Base groups
 $r->addGroup('/api/v2', function($r) {
     $r->get("/", function($request) {
         return 'hello vanilla';
     });
-    $r->get("/", 'App\\Controllers\IndexController@index');
-    $r->get("/", ['uses' => 'App\\Controllers\IndexController@index', 'middleware' => 'auth']);
 });
 
+// Groups with `prefix` and `middleware`
 $r->addGroup(['prefix' => '/api/v2', 'middleware' => 'auth'], function($r) {
     $r->get("/", function($request) {
         return 'hello vanilla';
